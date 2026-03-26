@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vanahaus — Elevated Living. Rooted in Nature.</title>
+<meta name="description" content="Portable prefab cottages crafted by architects. Delivered in 45 days. From Rs. 9.5 Lakh.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ── PALETTE: Earthy Brown & Beige ── */
+:root{
+  --bark:    #2C1A0E;
+  --walnut:  #5C3A1E;
+  --clay:    #8B5E3C;
+  --caramel: #C4956A;
+  --sand:    #D4B896;
+  --linen:   #EAD5BE;
+  --cream:   #F7F0E6;
+  --parch:   #EDE0D0;
+  --chalk:   #FDFAF5;
+  --ink:     #2C1F14;
+  --stone:   #7A6454;
+  --gold:    #D4A853;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',Georgia,sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--cream)}
+::-webkit-scrollbar-thumb{background:var(--caramel);border-radius:2px}
+
+/* ── SCROLL ANIMATIONS — progressive enhancement only ── */
+.fade-in{opacity:1;transform:none;transition:opacity .65s ease,transform .65s ease}
+@media (prefers-reduced-motion: no-preference){
+  .fade-in.animate{opacity:0;transform:translateY(22px)}
+  .fade-in.animate.show{opacity:1;transform:none}
+}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;height:66px;padding:0 5vw;display:flex;align-items:center;justify-content:space-between;background:rgba(44,26,14,0);transition:background .35s,backdrop-filter .35s}
+nav.scrolled{background:rgba(44,26,14,.93);background:rgba(44,26,14,.96)!important}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-hex svg{width:34px;height:34px}
+.logo-word{font-family:'Playfair Display',Georgia,serif;font-size:18px;color:var(--chalk);letter-spacing:.05em}
+.nav-links{display:flex;align-items:center;gap:26px;margin:0}
+.nav-links a{font-size:13px;color:rgba(255,255,255,.7);text-decoration:none;letter-spacing:.03em;transition:color .2s}
+.nav-links a:hover{color:var(--sand)}
+.nav-cta{background:var(--clay) !important;color:var(--chalk) !important;padding:8px 20px;border-radius:100px;font-weight:500 !important}
+.nav-cta:hover{background:var(--caramel) !important;color:var(--bark) !important}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+.hamburger span{width:22px;height:2px;background:var(--chalk);border-radius:1px;transition:.3s}
+.mobile-nav{display:none;position:fixed;top:66px;left:0;right:0;background:rgba(44,26,14,.97);background:rgba(44,26,14,.96)!important;padding:1.5rem 5vw 2rem;flex-direction:column;gap:18px;z-index:199}
+.mobile-nav a{font-size:16px;color:rgba(255,255,255,.8);text-decoration:none;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.mobile-nav.open{display:flex}
+
+/* ── HERO ── */
+.hero{min-height:600px;position:relative;display:flex;align-items:center;overflow:hidden;background:var(--bark)}
+.hero-photo{position:absolute;top:0;left:0;right:0;bottom:0;overflow:hidden}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center}
+.hero-photo::after{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(44,26,14,.65)}
+.hero-body{position:relative;z-index:2;padding:130px 5vw 90px;max-width:1200px;margin:0 auto;width:100%}
+.hero-tag{display:inline-flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.16em;color:var(--sand);text-transform:uppercase;margin-bottom:22px}
+.hero-tag::before{content:'';width:28px;height:1px;background:var(--caramel)}
+.hero-h1{font-family:'Playfair Display',Georgia,serif;font-size:68px;line-height:1.02;color:var(--chalk);font-weight:600;margin-bottom:24px}
+.hero-h1 em{font-style:italic;color:var(--sand)}
+.hero-p{font-size:17px;color:rgba(255,255,255,.65);max-width:500px;line-height:1.72;margin-bottom:40px}
+.hero-btns{display:flex;flex-wrap:wrap;gap:13px;margin-bottom:60px}
+.btn-fill{display:inline-flex;align-items:center;gap:8px;background:var(--caramel);color:var(--bark);padding:14px 28px;border-radius:100px;font-size:14px;font-weight:500;text-decoration:none;letter-spacing:.02em;transition:all .22s}
+.btn-fill:hover{background:var(--sand);transform:translateY(-2px)}
+.btn-ring{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.32);color:var(--chalk);padding:14px 28px;border-radius:100px;font-size:14px;text-decoration:none;transition:all .22s}
+.btn-ring:hover{border-color:var(--caramel);color:var(--sand)}
+.hero-stats{display:flex;flex-wrap:wrap;gap:36px;padding-top:36px;border-top:1px solid rgba(255,255,255,.12)}
+.stat-n{font-family:'Playfair Display',Georgia,serif;font-size:34px;color:var(--chalk);font-weight:600;line-height:1}
+.stat-l{font-size:11px;color:rgba(255,255,255,.45);margin-top:4px;letter-spacing:.05em;text-transform:uppercase}
+.hero-scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:7px}
+.hero-scroll-hint span{font-size:10px;letter-spacing:.12em;color:rgba(255,255,255,.35);text-transform:uppercase}
+.scroll-line{width:1px;height:36px;background:var(--caramel);opacity:.5}
+
+/* ── SECTION BASICS ── */
+section{padding:96px 5vw}
+.label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--clay);display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.label::before{content:'';width:20px;height:1px;background:var(--clay)}
+h2.sec-title{font-family:'Playfair Display',Georgia,serif;font-size:44px;line-height:1.1;color:var(--bark);font-weight:600;margin-bottom:14px}
+h2.sec-title em{font-style:italic;color:var(--clay)}
+.sec-sub{font-size:15.5px;color:var(--stone);line-height:1.72;max-width:540px;margin-bottom:52px}
+
+/* ── MODELS ── */
+.models-bg{background:var(--chalk)}
+.models-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px}
+.mcard{background:var(--chalk);border:1px solid var(--linen);border-radius:16px;overflow:hidden;transition:transform .28s,box-shadow .28s}
+.mcard:hover{transform:translateY(-5px);box-shadow:0 20px 52px rgba(44,26,14,.13)}
+.mcard.hot{border-color:var(--clay);border-width:2px}
+.mcard-img{height:215px;position:relative;overflow:hidden;background:var(--bark)}
+.mcard-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.mcard:hover .mcard-img img{transform:scale(1.04)}
+.mcard-img-overlay{position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(to top,rgba(44,26,14,.6),transparent)}
+.mcard-label{position:absolute;bottom:14px;left:16px;font-family:'Playfair Display',Georgia,serif;font-size:13px;color:rgba(255,255,255,.88);font-style:italic}
+.mbadge{position:absolute;top:14px;right:14px;background:var(--caramel);color:var(--bark);font-size:10px;font-weight:500;padding:4px 12px;border-radius:100px;letter-spacing:.04em}
+.mcard-body{padding:26px}
+.msub{font-size:12px;color:var(--clay);font-weight:500;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.mname{font-family:'Playfair Display',Georgia,serif;font-size:23px;color:var(--bark);font-weight:600;margin-bottom:14px}
+.mdesc{font-size:13.5px;color:var(--stone);line-height:1.65;margin-bottom:22px}
+.mspecs{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:22px}
+.spec-box{background:var(--cream);border-radius:8px;padding:10px 12px}
+.spec-lbl{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--stone);margin-bottom:2px}
+.spec-val{font-size:13.5px;font-weight:500;color:var(--bark)}
+.mprice{display:flex;align-items:baseline;gap:6px;margin-bottom:18px}
+.pfrom{font-size:12px;color:var(--stone)}
+.pnum{font-family:'Playfair Display',Georgia,serif;font-size:30px;color:var(--bark);font-weight:600}
+.punit{font-size:12.5px;color:var(--stone)}
+.mcta{display:block;text-align:center;background:var(--bark);color:var(--chalk);padding:13px;border-radius:10px;font-size:13.5px;font-weight:500;text-decoration:none;transition:background .2s}
+.mcta:hover{background:var(--walnut)}
+.mcard.hot .mcta{background:var(--clay)}
+.mcard.hot .mcta:hover{background:var(--caramel);color:var(--bark)}
+
+/* ── PHOTO STRIP (features) ── */
+.photo-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:36px}
+.photo-strip-item{height:195px;border-radius:12px;overflow:hidden;position:relative;background:var(--walnut)}
+.photo-strip-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.photo-strip-item:hover img{transform:scale(1.06)}
+.photo-strip-item .plabel{position:absolute;bottom:11px;left:12px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.8);background:rgba(44,26,14,.55);padding:3px 10px;border-radius:100px}
+
+/* ── FEATURES ── */
+.features-bg{background:var(--bark)}
+.features-bg .label{color:var(--sand)}
+.features-bg .label::before{background:var(--sand)}
+.features-bg h2.sec-title{color:var(--chalk)}
+.features-bg h2.sec-title em{color:var(--sand)}
+.features-bg .sec-sub{color:rgba(255,255,255,.48)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.fcard{border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:26px;transition:border-color .28s,background .28s}
+.fcard:hover{border-color:var(--clay);background:rgba(196,149,106,.07)}
+.ficon{width:44px;height:44px;background:rgba(196,149,106,.15);border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;font-size:20px}
+.ftitle{font-size:15px;font-weight:500;color:var(--chalk);margin-bottom:8px}
+.fdesc{font-size:13px;color:rgba(255,255,255,.48);line-height:1.6}
+.ftag{display:inline-block;margin-top:12px;font-size:11px;padding:3px 10px;background:rgba(196,149,106,.15);color:var(--sand);border-radius:100px}
+
+/* ── COMPARISON ── */
+.comp-bg{background:var(--parch)}
+.comp-wrap{background:var(--chalk);border-radius:16px;overflow:hidden;border:1px solid var(--linen)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{padding:14px 20px;text-align:left;font-size:11.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--stone);border-bottom:2px solid var(--linen)}
+th:nth-child(3){color:var(--clay)}
+td{padding:13px 20px;border-bottom:1px solid var(--linen);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(212,184,150,.15)}
+td:first-child{color:var(--stone)}
+td:nth-child(3){color:var(--walnut);font-weight:500}
+.win::before{content:'✓ ';color:var(--clay);font-weight:700}
+
+/* ── HOW IT WORKS ── */
+.hiw-bg{background:var(--cream)}
+.hiw-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0;position:relative}
+.hiw-row::before{content:'';position:absolute;top:27px;left:8%;right:8%;height:1px;background:var(--linen);z-index:0}
+.hiw-step{text-align:center;padding:0 10px;position:relative;z-index:1}
+.step-num{width:54px;height:54px;border-radius:50%;background:var(--chalk);border:2px solid var(--linen);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',Georgia,serif;font-size:17px;color:var(--bark);font-weight:600;margin:0 auto 18px;transition:all .25s}
+.hiw-step:hover .step-num{background:var(--clay);border-color:var(--clay);color:var(--chalk)}
+.step-days{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--caramel);margin-bottom:6px;font-weight:500}
+.step-title{font-size:14.5px;font-weight:500;color:var(--bark);margin-bottom:7px;line-height:1.3}
+.step-desc{font-size:12px;color:var(--stone);line-height:1.55}
+.step-deliv{margin-top:10px;font-size:11px;color:var(--clay);font-weight:500;padding:4px 10px;background:var(--linen);border-radius:100px;display:inline-block}
+.hiw-cta{margin-top:52px;background:var(--bark);border-radius:16px;padding:26px 34px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px}
+.hiw-cta h3{font-family:'Playfair Display',Georgia,serif;font-size:21px;color:var(--chalk);font-weight:600}
+.hiw-cta p{font-size:12.5px;color:rgba(255,255,255,.45);margin-top:3px}
+
+/* ── ROI ── */
+.roi-bg{background:var(--chalk)}
+.roi-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.roi-card{border-radius:16px;overflow:hidden;border:1px solid var(--linen)}
+.roi-head{padding:26px 26px 20px;background:var(--bark)}
+.roi-head.lt{background:var(--cream);border-bottom:1px solid var(--linen)}
+.rtag{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--sand);margin-bottom:9px}
+.rtag.dk{color:var(--clay)}
+.rname{font-family:'Playfair Display',Georgia,serif;font-size:21px;color:var(--chalk);font-weight:600;line-height:1.25}
+.rname.dk{color:var(--bark)}
+.rsub{font-size:12px;color:rgba(255,255,255,.45);margin-top:3px}
+.rsub.dk{color:var(--stone)}
+.roi-body{padding:22px 26px;background:var(--chalk)}
+.roi-row{display:flex;justify-content:space-between;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--linen);font-size:13px}
+.roi-row:last-child{border:none}
+.roi-row span:first-child{color:var(--stone)}
+.roi-row span:last-child{font-weight:500;color:var(--ink);text-align:right}
+.roi-hl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.hl-box{background:var(--cream);border-radius:10px;padding:14px;text-align:center}
+.hl-lbl{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--clay);margin-bottom:5px}
+.hl-val{font-family:'Playfair Display',Georgia,serif;font-size:25px;color:var(--bark);font-weight:600}
+.bar-wrap{margin-bottom:14px}
+.bar-lbl{font-size:11px;color:var(--stone);margin-bottom:4px}
+.bar-track{height:8px;background:var(--linen);border-radius:4px;overflow:hidden;margin-bottom:11px}
+.bar-fill{height:100%;border-radius:4px;transition:width 1.2s ease}
+.b1{background:var(--sand);width:52%}
+.b2{background:var(--caramel);width:68%}
+.b3{background:var(--clay);width:100%}
+.b4{background:var(--sand);width:45%}
+.b5{background:var(--caramel);width:61%}
+.b6{background:var(--clay);width:100%}
+.roi-note{font-size:11.5px;color:var(--stone);line-height:1.55;font-style:italic;padding:10px 13px;background:var(--cream);border-radius:8px}
+.roi-vs{margin-top:30px;background:var(--parch);border-radius:12px;padding:20px 26px;display:grid;grid-template-columns:1fr 2px 1fr;align-items:center;gap:20px;text-align:center}
+.roi-vs-lbl{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--stone);margin-bottom:5px}
+.roi-vs-val{font-family:'Playfair Display',Georgia,serif;font-size:23px;font-weight:600}
+.vs-bad{color:#A32D2D}
+.vs-good{color:var(--clay)}
+.vs-div{background:var(--linen);height:44px;width:1px;margin:0 auto}
+
+/* ── GALLERY ── */
+.gallery-bg{background:var(--parch)}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:auto auto;gap:13px}
+.gitem{border-radius:14px;overflow:hidden;position:relative;background:var(--walnut)}
+.gitem img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.gitem:hover img{transform:scale(1.05)}
+.gitem-overlay{position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(to top,rgba(44,26,14,.6) 0%,transparent 50%)}
+.gitem-label{position:absolute;bottom:14px;left:16px;font-family:'Playfair Display',Georgia,serif;font-size:14px;color:var(--chalk);font-style:italic}
+.gitem.wide{grid-column:span 2;height:255px}
+.gitem.tall{height:255px}
+.gitem.short{height:230px}
+
+/* ── INTERIOR ── */
+.int-bg{background:var(--bark)}
+.int-bg .label{color:var(--sand)}
+.int-bg .label::before{background:var(--sand)}
+.int-bg h2.sec-title{color:var(--chalk)}
+.int-bg h2.sec-title em{color:var(--sand)}
+.int-bg .sec-sub{color:rgba(255,255,255,.46)}
+.bundle-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:36px}
+.bcard{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:26px;transition:border-color .28s,background .28s}
+.bcard:hover{border-color:var(--caramel);background:rgba(196,149,106,.08)}
+.bcard.hot{border-color:var(--caramel);background:rgba(196,149,106,.08)}
+.btag{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--caramel);margin-bottom:11px}
+.bname{font-family:'Playfair Display',Georgia,serif;font-size:21px;color:var(--chalk);font-weight:600;margin-bottom:5px}
+.bprice{font-size:13px;color:var(--sand);margin-bottom:18px}
+.blist{list-style:none;margin-bottom:22px}
+.blist li{font-size:13px;color:rgba(255,255,255,.58);padding:5px 0;border-bottom:1px solid rgba(255,255,255,.07);display:flex;align-items:center;gap:8px}
+.blist li::before{content:'';width:4px;height:4px;background:var(--caramel);border-radius:50%;flex-shrink:0}
+.bcta{display:block;text-align:center;border:1px solid var(--caramel);color:var(--caramel);padding:11px;border-radius:10px;font-size:13px;font-weight:500;text-decoration:none;transition:all .2s}
+.bcta:hover,.bcard.hot .bcta{background:var(--caramel);color:var(--bark)}
+.int-note{text-align:center;font-size:13px;color:rgba(255,255,255,.3);font-style:italic}
+
+/* ── CONTACT ── */
+.contact-bg{background:var(--cream)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.cform{background:var(--chalk);border-radius:20px;padding:38px;border:1px solid var(--linen)}
+.cform h3{font-family:'Playfair Display',Georgia,serif;font-size:24px;color:var(--bark);font-weight:600;margin-bottom:5px}
+.cform p{font-size:14px;color:var(--stone);margin-bottom:26px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fg{margin-bottom:13px}
+.fg label{display:block;font-size:11.5px;font-weight:500;color:var(--stone);letter-spacing:.04em;text-transform:uppercase;margin-bottom:5px}
+.fg input,.fg select,.fg textarea{width:100%;padding:11px 13px;border:1px solid var(--linen);border-radius:8px;font-family:inherit;font-size:14px;color:var(--ink);background:var(--cream);outline:none;transition:border-color .2s}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--clay)}
+.fg textarea{resize:vertical;min-height:88px}
+.fsub{width:100%;background:var(--clay);color:var(--chalk);border:none;padding:14px;border-radius:10px;font-family:inherit;font-size:14px;font-weight:500;cursor:pointer;transition:background .2s;margin-top:5px}
+.fsub:hover{background:var(--walnut)}
+.cinfo h2{font-family:'Playfair Display',Georgia,serif;font-size:30px;color:var(--bark);font-weight:600;margin-bottom:8px;line-height:1.2}
+.cinfo h2 em{font-style:italic;color:var(--clay)}
+.cinfo > p{font-size:14.5px;color:var(--stone);line-height:1.72;margin-bottom:28px}
+.cmethods{display:flex;flex-direction:column;gap:12px;margin-bottom:32px}
+.cmethod{display:flex;align-items:center;gap:13px;padding:15px 18px;background:var(--chalk);border-radius:12px;text-decoration:none;border:1px solid var(--linen);transition:border-color .2s,transform .2s}
+.cmethod:hover{border-color:var(--clay);transform:translateX(4px)}
+.cmethod-icon{width:38px;height:38px;border-radius:9px;background:var(--linen);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.cmethod strong{display:block;font-size:14px;color:var(--bark);font-weight:500}
+.cmethod span{font-size:12px;color:var(--stone)}
+.gem{display:inline-flex;align-items:center;gap:8px;padding:10px 15px;background:var(--parch);border-radius:10px;font-size:12px;color:var(--stone);border:1px solid var(--linen)}
+.gem strong{color:var(--bark);font-weight:500}
+
+/* ── FOOTER ── */
+footer{background:var(--bark);padding:48px 5vw 28px}
+.fg-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:44px}
+.fbrand p{font-size:13px;color:rgba(255,255,255,.38);line-height:1.72;margin-top:14px;max-width:250px}
+.fcol h4{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--sand);margin-bottom:15px;font-weight:500}
+.fcol a{display:block;font-size:13px;color:rgba(255,255,255,.4);text-decoration:none;margin-bottom:8px;transition:color .2s}
+.fcol a:hover{color:var(--sand)}
+.fbot{padding-top:22px;border-top:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.fbot p{font-size:11.5px;color:rgba(255,255,255,.22)}
+
+/* ── WA FLOAT ── */
+.wa{position:fixed;bottom:26px;right:26px;z-index:300;display:flex;align-items:center;gap:10px;background:#25D366;color:#fff;padding:12px 18px 12px 13px;border-radius:100px;text-decoration:none;font-size:13.5px;font-weight:500;box-shadow:0 6px 24px rgba(37,211,102,.3);transition:transform .22s,box-shadow .22s}
+.wa:hover{transform:translateY(-3px);box-shadow:0 12px 34px rgba(37,211,102,.42)}
+.wa svg{width:26px;height:26px;flex-shrink:0}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .roi-grid,.bundle-grid,.contact-grid{grid-template-columns:1fr}
+  .fg-grid{grid-template-columns:1fr 1fr}
+  .hiw-row::before{display:none}
+  .hiw-row{grid-template-columns:1fr}
+  .hiw-step{text-align:left;display:flex;gap:16px;padding:14px 0;border-bottom:1px solid var(--linen)}
+  .hiw-step:last-child{border:none}
+  .step-num{flex-shrink:0;margin:0}
+  .photo-strip,.gallery-grid{grid-template-columns:1fr 1fr}
+  .gitem.wide{grid-column:span 1}
+}
+@media(max-width:640px){
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  section{padding:64px 5vw}
+  .models-grid,.photo-strip,.gallery-grid{grid-template-columns:1fr}
+  .gitem.wide,.gitem.tall,.gitem.short{height:200px}
+  .frow,.fg-grid{grid-template-columns:1fr}
+  .hero-stats{gap:18px}
+  .stat-n{font-size:28px}
+  .roi-vs{grid-template-columns:1fr;text-align:left}
+  .vs-div{display:none}
+  .hero-h1{font-size:38px}
+  .hero-p{font-size:15px}
+  h2.sec-title{font-size:30px}
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">
+    <div class="logo-hex">
+      <svg viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="17,2 30,9.5 30,24.5 17,32 4,24.5 4,9.5" fill="none" stroke="#C4956A" stroke-width="1.5"/>
+        <text x="17" y="22" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-size="13" fill="#D4B896" font-weight="600">V</text>
+      </svg>
+    </div>
+    <span class="logo-word">VANAHAUS</span>
+  </a>
+  <div class="nav-links">
+    <a href="#models">Models</a>
+    <a href="#features">Features</a>
+    <a href="#hiw">Process</a>
+    <a href="#roi">ROI</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#interior">Interiors</a>
+    <a href="#contact" class="nav-cta">Get Quote</a>
+  </div>
+  <div class="hamburger" onclick="toggleNav()"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-nav" id="mnav">
+  <a href="#models" onclick="toggleNav()">Models</a>
+  <a href="#features" onclick="toggleNav()">Features</a>
+  <a href="#hiw" onclick="toggleNav()">Process</a>
+  <a href="#roi" onclick="toggleNav()">ROI</a>
+  <a href="#gallery" onclick="toggleNav()">Gallery</a>
+  <a href="#interior" onclick="toggleNav()">Interiors</a>
+  <a href="#contact" onclick="toggleNav()">Get a Quote</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-photo">
+    <img src="https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?w=1920&q=80&auto=format&fit=crop"
+         alt="Cabin in nature"
+         onerror="this.parentElement.style.background='linear-gradient(135deg,#2C1A0E 0%,#5C3A1E 100%)'">
+  </div>
+  <div class="hero-body">
+    <div class="hero-tag" style="opacity:1;transform:none">Portable Cottages by Architects</div>
+    <h1 class="hero-h1" style="opacity:1;transform:none">Where the <em>earth</em><br>calls you home.</h1>
+    <p class="hero-p" style="opacity:1;transform:none">Prefabricated cottages engineered for durability, designed for comfort, and delivered to your land in 45 days. From Rs. 9.5 Lakh.</p>
+    <div class="hero-btns" style="opacity:1;transform:none">
+      <a href="#contact" class="btn-fill">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        Get a Free Quote
+      </a>
+      <a href="#models" class="btn-ring">Explore Models</a>
+    </div>
+    <div class="hero-stats" style="opacity:1;transform:none">
+      <div><div class="stat-n">45</div><div class="stat-l">Days to deliver</div></div>
+      <div><div class="stat-n">10yr</div><div class="stat-l">Structural warranty</div></div>
+      <div><div class="stat-n">100%</div><div class="stat-l">Portable & relocatable</div></div>
+      <div><div class="stat-n">GEM</div><div class="stat-l">Govt. portal registered</div></div>
+    </div>
+  </div>
+  <div class="hero-scroll-hint"><span>Scroll</span><div class="scroll-line"></div></div>
+</section>
+
+<!-- MODELS -->
+<section class="models-bg" id="models">
+  <div class="label fade-in">Our Cottages</div>
+  <h2 class="sec-title fade-in">Choose your <em>haven</em></h2>
+  <p class="sec-sub fade-in">Two signature models, each crafted by architects and ready to transform any landscape.</p>
+  <div class="models-grid">
+
+    <div class="mcard fade-in">
+      <div class="mcard-img">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80&auto=format&fit=crop" alt="The Apex cottage"
+             onerror="this.style.display='none'">
+        <div class="mcard-img-overlay"></div>
+        <div class="mcard-label">The Apex</div>
+      </div>
+      <div class="mcard-body">
+        <div class="msub">Model 01</div>
+        <div class="mname">The Apex</div>
+        <p class="mdesc">A cozy retreat with a clean symmetrical gable design. Bright open interiors connecting effortlessly to a spacious integrated front deck.</p>
+        <div class="mspecs">
+          <div class="spec-box"><div class="spec-lbl">Dimensions</div><div class="spec-val">4.15m × 7.70m</div></div>
+          <div class="spec-box"><div class="spec-lbl">Footprint</div><div class="spec-val">344 sq.ft</div></div>
+          <div class="spec-box"><div class="spec-lbl">Structure</div><div class="spec-val">Heavy-gauge steel</div></div>
+          <div class="spec-box"><div class="spec-lbl">Warranty</div><div class="spec-val">10 Years</div></div>
+        </div>
+        <div class="mprice"><span class="pfrom">Starting</span><span class="pnum">Rs. 9.5L</span><span class="punit">onwards</span></div>
+        <a href="#contact" class="mcta">Enquire About The Apex</a>
+      </div>
+    </div>
+
+    <div class="mcard hot fade-in">
+      <div class="mcard-img">
+        <div class="mbadge">Most Popular</div>
+        <img src="https://images.unsplash.com/photo-1499696010180-025ef6e1a8f9?w=800&q=80&auto=format&fit=crop" alt="The Eco Summit"
+             onerror="this.style.display='none'">
+        <div class="mcard-img-overlay"></div>
+        <div class="mcard-label">The Eco Summit</div>
+      </div>
+      <div class="mcard-body">
+        <div class="msub">Model 02</div>
+        <div class="mname">The Eco Summit</div>
+        <p class="mdesc">A two-level 1BHK with clerestory lighting and premium all-weather cladding. Signature sloping roof blends into any landscape.</p>
+        <div class="mspecs">
+          <div class="spec-box"><div class="spec-lbl">Layout</div><div class="spec-val">Two-level 1BHK</div></div>
+          <div class="spec-box"><div class="spec-lbl">Rooms</div><div class="spec-val">Kitchen + Living + Bed</div></div>
+          <div class="spec-box"><div class="spec-lbl">Roofing</div><div class="spec-val">Signature slope</div></div>
+          <div class="spec-box"><div class="spec-lbl">Warranty</div><div class="spec-val">10 Years</div></div>
+        </div>
+        <div class="mprice"><span class="pfrom">Starting</span><span class="pnum">Rs. 15.5L</span><span class="punit">onwards</span></div>
+        <a href="#contact" class="mcta">Enquire About Eco Summit</a>
+      </div>
+    </div>
+
+    <div class="mcard fade-in" style="border-style:dashed">
+      <div class="mcard-img">
+        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&q=80&auto=format&fit=crop" alt="Resort cluster"
+             onerror="this.style.display='none'">
+        <div class="mcard-img-overlay"></div>
+        <div style="position:absolute;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2">
+          <div style="font-family:'Playfair Display',Georgia,serif;font-size:34px;color:rgba(255,255,255,.9);font-style:italic">Custom</div>
+          <div style="font-size:13px;color:rgba(255,255,255,.55);margin-top:6px">Enterprise & Bulk</div>
+        </div>
+      </div>
+      <div class="mcard-body">
+        <div class="msub">Enterprise</div>
+        <div class="mname">Custom Project</div>
+        <p class="mdesc">Resort clusters, hotel villa developments, government projects. Any size, any layout, any scale. GEM portal supply available.</p>
+        <div class="mspecs">
+          <div class="spec-box"><div class="spec-lbl">Scale</div><div class="spec-val">5 to 50+ units</div></div>
+          <div class="spec-box"><div class="spec-lbl">Use case</div><div class="spec-val">Resort / Hotel / Govt.</div></div>
+          <div class="spec-box"><div class="spec-lbl">Sourcing</div><div class="spec-val">GEM portal eligible</div></div>
+          <div class="spec-box"><div class="spec-lbl">Support</div><div class="spec-val">Dedicated PM</div></div>
+        </div>
+        <div class="mprice"><span class="pfrom">Pricing</span><span class="pnum" style="font-size:22px">On Inquiry</span></div>
+        <a href="#contact" class="mcta">Request Bulk Pricing</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features-bg" id="features">
+  <div class="label fade-in">What's Inside</div>
+  <h2 class="sec-title fade-in">High-end features,<br><em>delivered standard</em></h2>
+  <p class="sec-sub fade-in">Every Vanahaus comes with four meticulously designed zones — each built to a level you'd expect from a luxury hotel.</p>
+
+  <div class="photo-strip fade-in">
+    <div class="photo-strip-item">
+      <img src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=600&q=80&auto=format&fit=crop" alt="Bedroom interior"
+           onerror="this.parentElement.style.background='#5C3A1E'">
+      <div class="plabel">Sleep Cocoon</div>
+    </div>
+    <div class="photo-strip-item">
+      <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&q=80&auto=format&fit=crop" alt="Compact kitchen"
+           onerror="this.parentElement.style.background='#5C3A1E'">
+      <div class="plabel">Kitchenette</div>
+    </div>
+    <div class="photo-strip-item">
+      <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&q=80&auto=format&fit=crop" alt="Outdoor deck"
+           onerror="this.parentElement.style.background='#5C3A1E'">
+      <div class="plabel">Alfresco Deck</div>
+    </div>
+  </div>
+
+  <div class="fgrid">
+    <div class="fcard fade-in"><div class="ficon">🛏</div><div class="ftitle">All-Season Sleep Cocoon</div><div class="fdesc">Acoustic privacy, panoramic double-glazed windows, floating nightstands, and strategic lighting for deeper sleep.</div><span class="ftag">Bedroom Suite</span></div>
+    <div class="fcard fade-in"><div class="ficon">🍳</div><div class="ftitle">The Kitchenette</div><div class="fdesc">Hidden recessed cabinetry, seamless counter integration, and ample storage — a culinary module for the modern minimalist.</div><span class="ftag">Kitchen Module</span></div>
+    <div class="fcard fade-in"><div class="ficon">🚿</div><div class="ftitle">The Refresh Zone</div><div class="fdesc">A seamless leak-proof high-efficiency bathroom module. Beyond tiles, beyond grout, beyond leaks.</div><span class="ftag">Bathroom Module</span></div>
+    <div class="fcard fade-in"><div class="ficon">🌿</div><div class="ftitle">The Alfresco Lounge</div><div class="fdesc">WPC front deck that sits gracefully on uneven terrain without heavy foundations. Your front-row seat to nature.</div><span class="ftag">Front Deck</span></div>
+    <div class="fcard fade-in"><div class="ficon">⚡</div><div class="ftitle">Smart Electrical</div><div class="fdesc">Concealed wiring within PUF panels, LED ceiling lights, standard sockets. Optional solar kit 1kW–3kW available.</div><span class="ftag">Add-on Available</span></div>
+    <div class="fcard fade-in"><div class="ficon">🏗</div><div class="ftitle">Steel-Engineered Frame</div><div class="fdesc">Heavy-duty galvanized steel chassis with anti-rust coating. Sits on blocks or screw piles — zero excavation.</div><span class="ftag">10-Year Warranty</span></div>
+  </div>
+</section>
+
+<!-- COMPARISON -->
+<section class="comp-bg" id="comparison">
+  <div class="label fade-in">Why Vanahaus</div>
+  <h2 class="sec-title fade-in">Prefab vs. <em>traditional</em></h2>
+  <p class="sec-sub fade-in">Every advantage, side by side.</p>
+  <div class="comp-wrap fade-in">
+    <table>
+      <thead><tr><th>Feature</th><th>Traditional Build</th><th>Vanahaus Cottage</th></tr></thead>
+      <tbody>
+        <tr><td>Construction time</td><td>6–12 months</td><td><span class="win">45 days</span></td></tr>
+        <tr><td>Mobility</td><td>Permanent</td><td><span class="win">100% portable</span></td></tr>
+        <tr><td>Permits</td><td>Complex building permissions</td><td><span class="win">Minimal — often temporary</span></td></tr>
+        <tr><td>Eco-footprint</td><td>High construction waste</td><td><span class="win">Zero wastage, recyclable</span></td></tr>
+        <tr><td>Maintenance</td><td>Regular painting, crack repair</td><td><span class="win">High durability, low upkeep</span></td></tr>
+        <tr><td>Site impact</td><td>Heavy excavation required</td><td><span class="win">Minimal — sits on blocks</span></td></tr>
+        <tr><td>ROI timeline</td><td>5–10 years</td><td><span class="win">As fast as 16–18 months</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="hiw-bg" id="hiw">
+  <div class="label fade-in">The Process</div>
+  <h2 class="sec-title fade-in">From inquiry to <em>keys in hand</em></h2>
+  <p class="sec-sub fade-in">Five clear steps. One dedicated project manager. No surprises.</p>
+  <div class="hiw-row">
+    <div class="hiw-step fade-in"><div class="step-num">01</div><div><div class="step-days">Day 1–3</div><div class="step-title">Inquiry & Site Brief</div><div class="step-desc">Share land details, intended use, and preferred model. We review your site and recommend the right unit.</div><span class="step-deliv">Site report + model recommendation</span></div></div>
+    <div class="hiw-step fade-in"><div class="step-num">02</div><div><div class="step-days">Day 4–10</div><div class="step-title">Design Lock & Sign-off</div><div class="step-desc">Choose finishes, add-ons, and layout. We finalise drawings, BOQ, and confirm the production order.</div><span class="step-deliv">Signed drawings + proforma invoice</span></div></div>
+    <div class="hiw-step fade-in"><div class="step-num">03</div><div><div class="step-days">Day 11–35</div><div class="step-title">Factory Manufacturing</div><div class="step-desc">Precision-built in our controlled factory — steel chassis, PUF panels, WPC flooring — under full QC supervision.</div><span class="step-deliv">Production photos + inspection report</span></div></div>
+    <div class="hiw-step fade-in"><div class="step-num">04</div><div><div class="step-days">Day 36–42</div><div class="step-title">Delivery & Placement</div><div class="step-desc">Transported to your site on flatbed. Placed on screw piles or blocks — no excavation, works on any terrain.</div><span class="step-deliv">Placed unit + foundation report</span></div></div>
+    <div class="hiw-step fade-in"><div class="step-num">05</div><div><div class="step-days">Day 43–45</div><div class="step-title">Handover & Support</div><div class="step-desc">Final connections, full walkthrough, warranty documents, and care kit. Keys are yours.</div><span class="step-deliv">Keys + warranty + AMC option</span></div></div>
+  </div>
+  <div class="hiw-cta fade-in">
+    <div><h3>Ready to start your 45-day journey?</h3><p>Speak to our team — no commitment required.</p></div>
+    <a href="#contact" class="btn-fill">Get a Free Consultation</a>
+  </div>
+</section>
+
+<!-- ROI -->
+<section class="roi-bg" id="roi">
+  <div class="label fade-in">Investment Returns</div>
+  <h2 class="sec-title fade-in">Your Vanahaus <em>earns</em> while you sleep</h2>
+  <p class="sec-sub fade-in">Illustrative projections for two buyer profiles. Actual returns vary by location and marketing.</p>
+  <div class="roi-grid">
+    <div class="roi-card fade-in">
+      <div class="roi-head">
+        <div class="rtag">Individual Investor</div>
+        <div class="rname">The Apex — Farmhouse / Airbnb</div>
+        <div class="rsub">Personal retreat with rental income</div>
+      </div>
+      <div class="roi-body">
+        <div class="roi-row"><span>Total investment (incl. AC + kitchen)</span><span>Rs. 11.5L</span></div>
+        <div class="roi-row"><span>Nightly rate</span><span>Rs. 4,500 / night</span></div>
+        <div class="roi-row"><span>Occupancy</span><span>50% — 182 nights</span></div>
+        <div class="roi-row"><span>Annual gross revenue</span><span>Rs. 8.19L</span></div>
+        <div class="roi-row"><span>Running costs / year</span><span>~Rs. 1.5L</span></div>
+        <div class="roi-hl">
+          <div class="hl-box"><div class="hl-lbl">Net annual income</div><div class="hl-val">Rs. 6.7L</div></div>
+          <div class="hl-box"><div class="hl-lbl">Payback period</div><div class="hl-val">~18 months</div></div>
+        </div>
+        <div class="bar-wrap">
+          <div class="bar-lbl">Low — 40% occ., Rs. 3,500/night → Rs. 5.1L/yr</div>
+          <div class="bar-track"><div class="bar-fill b1"></div></div>
+          <div class="bar-lbl">Base — 50% occ., Rs. 4,500/night → Rs. 6.7L/yr</div>
+          <div class="bar-track"><div class="bar-fill b2"></div></div>
+          <div class="bar-lbl">High — 65% occ., Rs. 5,500/night → Rs. 9.8L/yr</div>
+          <div class="bar-track"><div class="bar-fill b3"></div></div>
+        </div>
+        <div class="roi-note">Based on Airbnb/Booking.com comparable farmhouse rates in Tier 2 India. Actual returns vary.</div>
+      </div>
+    </div>
+    <div class="roi-card fade-in">
+      <div class="roi-head lt">
+        <div class="rtag dk">Developer / Hospitality</div>
+        <div class="rname dk">Eco Summit — Resort Cluster</div>
+        <div class="rsub dk">Hotel villa or glamping development</div>
+      </div>
+      <div class="roi-body">
+        <div class="roi-row"><span>Investment per unit (5-unit cluster)</span><span>Rs. 18L / unit</span></div>
+        <div class="roi-row"><span>Nightly rate</span><span>Rs. 8,000 / night</span></div>
+        <div class="roi-row"><span>Occupancy</span><span>55% — 200 nights</span></div>
+        <div class="roi-row"><span>Annual gross per unit</span><span>Rs. 16L / unit</span></div>
+        <div class="roi-row"><span>Running costs per unit</span><span>~Rs. 2.8L / unit</span></div>
+        <div class="roi-hl">
+          <div class="hl-box"><div class="hl-lbl">Net income per unit</div><div class="hl-val">Rs. 13.2L</div></div>
+          <div class="hl-box"><div class="hl-lbl">Payback period</div><div class="hl-val">~16 months</div></div>
+        </div>
+        <div class="bar-wrap">
+          <div class="bar-lbl">Conservative — 45% occ., Rs. 6,500 → Rs. 9.8L/unit</div>
+          <div class="bar-track"><div class="bar-fill b4"></div></div>
+          <div class="bar-lbl">Base — 55% occ., Rs. 8,000 → Rs. 13.2L/unit</div>
+          <div class="bar-track"><div class="bar-fill b5"></div></div>
+          <div class="bar-lbl">Premium — 70% occ., Rs. 10,000 → Rs. 21.4L/unit</div>
+          <div class="bar-track"><div class="bar-fill b6"></div></div>
+        </div>
+        <div class="roi-note">5-unit cluster net: Rs. 66L / year. Call for developer rate sheet and GEM portal terms.</div>
+      </div>
+    </div>
+  </div>
+  <div class="roi-vs fade-in">
+    <div><div class="roi-vs-lbl">Traditional construction ROI</div><div class="roi-vs-val vs-bad">5–10 years</div></div>
+    <div class="vs-div"></div>
+    <div><div class="roi-vs-lbl">Vanahaus ROI</div><div class="roi-vs-val vs-good">16–18 months</div></div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-bg" id="gallery">
+  <div class="label fade-in">Placements & Projects</div>
+  <h2 class="sec-title fade-in">Life inside a <em>Vanahaus</em></h2>
+  <p class="sec-sub fade-in">From forested hillsides to manicured farmyards — see how Vanahaus transforms any landscape.</p>
+  <div class="gallery-grid fade-in">
+    <div class="gitem wide">
+      <img src="https://images.unsplash.com/photo-1416331108676-a22ccb276e35?w=1200&q=80&auto=format&fit=crop" alt="Farmhouse cottage"
+           onerror="this.parentElement.style.background='#5C3A1E'">
+      <div class="gitem-overlay"></div>
+      <div class="gitem-label">Your instant farmhouse</div>
+    </div>
+    <div class="gitem tall">
+      <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=600&q=80&auto=format&fit=crop" alt="Luxury resort"
+           onerror="this.parentElement.style.background='#5C3A1E'">
+      <div class="gitem-overlay"></div>
+      <div class="gitem-label">Resort cluster</div>
+    </div>
+    <div class="gitem short">
+      <img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?w=600&q=80&auto=format&fit=crop" alt="Cozy interior"
+           onerror="this.parentElement.style.background='#5C3A1E'">
+      <div class="gitem-overlay"></div>
+      <div class="gitem-label">Interior warmth</div>
+    </div>
+    <div class="gitem short">
+      <img src="https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?w=800&q=80&auto=format&fit=crop" alt="Outdoor deck"
+           onerror="this.parentElement.style.background='#5C3A1E'">
+      <div class="gitem-overlay"></div>
+      <div class="gitem-label">Alfresco living</div>
+    </div>
+    <div class="gitem short">
+      <img src="https://images.unsplash.com/photo-1587958408992-8448f19ed2d0?w=800&q=80&auto=format&fit=crop" alt="Glamping"
+           onerror="this.parentElement.style.background='#5C3A1E'">
+      <div class="gitem-overlay"></div>
+      <div class="gitem-label">Eco-tourism & glamping</div>
+    </div>
+  </div>
+</section>
+
+<!-- INTERIOR -->
+<section class="int-bg" id="interior">
+  <div class="label fade-in">Vanahaus Interiors</div>
+  <h2 class="sec-title fade-in">Furnish your <em>haven</em></h2>
+  <p class="sec-sub fade-in">Curated interior bundles designed for your cottage dimensions. Move in on day one — fully furnished.</p>
+  <div class="bundle-grid">
+    <div class="bcard fade-in">
+      <div class="btag">Essential</div>
+      <div class="bname">Move-In Pack</div>
+      <div class="bprice">Rs. 75,000 — 18 curated items</div>
+      <ul class="blist">
+        <li>Platform bed frame (queen)</li>
+        <li>Floating nightstand pair</li>
+        <li>2-seat fold-flat dining set</li>
+        <li>Sofa-bed 2-seater</li>
+        <li>Teak 2-seater deck set</li>
+        <li>Wall mirror + shelf combo</li>
+        <li>Induction cooktop + kettle</li>
+        <li>Outdoor string lights 10m</li>
+      </ul>
+      <a href="#contact" class="bcta">Enquire About This Pack</a>
+    </div>
+    <div class="bcard hot fade-in">
+      <div class="btag">Most Popular</div>
+      <div class="bname">Airbnb-Ready Pack</div>
+      <div class="bprice">Rs. 1,40,000 — 26 curated items</div>
+      <ul class="blist">
+        <li>Everything in Move-In Pack</li>
+        <li>Hotel-grade mattress</li>
+        <li>Compact refrigerator 150L</li>
+        <li>Blackout curtain set</li>
+        <li>Jute area rug 6×4 ft</li>
+        <li>Smart LED strip lighting</li>
+        <li>Bamboo bath accessory set</li>
+        <li>Hanging egg chair for deck</li>
+        <li>Espresso + kettle bundle</li>
+        <li>Nesting side tables set</li>
+      </ul>
+      <a href="#contact" class="bcta">Enquire About This Pack</a>
+    </div>
+    <div class="bcard fade-in">
+      <div class="btag">Luxury</div>
+      <div class="bname">Resort-Grade Pack</div>
+      <div class="bprice">Rs. 2,20,000 — 34 curated items</div>
+      <ul class="blist">
+        <li>Everything in Airbnb-Ready</li>
+        <li>Lounge chair + footrest</li>
+        <li>Rain shower head upgrade</li>
+        <li>Heated towel rail</li>
+        <li>Fire pit / outdoor brazier</li>
+        <li>Aromatherapy diffuser kit</li>
+        <li>Open wall shelving kit</li>
+        <li>Under-bed storage drawers</li>
+        <li>Outdoor rug + planter set</li>
+        <li>Custom configuration</li>
+      </ul>
+      <a href="#contact" class="bcta">Enquire About This Pack</a>
+    </div>
+  </div>
+  <p class="int-note">All bundles curated for Vanahaus dimensions. Individual items also available.</p>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-bg" id="contact">
+  <div class="contact-grid">
+    <div class="cinfo">
+      <div class="label fade-in">Get In Touch</div>
+      <h2 class="sec-title fade-in" style="margin-bottom:14px">Start your<br><em>Vanahaus journey</em></h2>
+      <p class="fade-in" style="font-size:15px;color:var(--stone);line-height:1.72;margin-bottom:28px">Tell us about your land, vision, and budget. Our team responds within 24 hours with a site feasibility overview and model recommendation — at no cost.</p>
+      <div class="cmethods fade-in">
+        <a href="https://wa.me/917020801756" class="cmethod" target="_blank">
+          <div class="cmethod-icon">💬</div>
+          <div><strong>WhatsApp Us</strong><span>+91 70208 01756 — fastest response</span></div>
+        </a>
+        <a href="tel:+918412967839" class="cmethod">
+          <div class="cmethod-icon">📞</div>
+          <div><strong>Call Us</strong><span>+91 84129 67839</span></div>
+        </a>
+        <a href="mailto:regisarchitects@gmail.com" class="cmethod">
+          <div class="cmethod-icon">✉️</div>
+          <div><strong>Email Us</strong><span>regisarchitects@gmail.com</span></div>
+        </a>
+      </div>
+      <div class="gem fade-in">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8B5E3C" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span><strong>GEM Portal Registered</strong> — Certified for all Government projects</span>
+      </div>
+    </div>
+    <div class="cform fade-in">
+      <h3>Request a Free Quote</h3>
+      <p>We'll get back to you within 24 hours.</p>
+      <div class="frow">
+        <div class="fg"><label>Your Name</label><input type="text" placeholder="Rajesh Kumar"></div>
+        <div class="fg"><label>Phone Number</label><input type="tel" placeholder="+91 98765 43210"></div>
+      </div>
+      <div class="fg"><label>Email Address</label><input type="email" placeholder="you@example.com"></div>
+      <div class="frow">
+        <div class="fg"><label>Interested In</label>
+          <select>
+            <option>The Apex — Rs. 9.5L</option>
+            <option>The Eco Summit — Rs. 15.5L</option>
+            <option>Custom / Bulk Project</option>
+            <option>Interior Bundle</option>
+          </select>
+        </div>
+        <div class="fg"><label>Intended Use</label>
+          <select>
+            <option>Personal farmhouse / retreat</option>
+            <option>Airbnb / vacation rental</option>
+            <option>Resort / hospitality cluster</option>
+            <option>Guest house / annexe</option>
+            <option>Government project</option>
+          </select>
+        </div>
+      </div>
+      <div class="fg"><label>Tell Us About Your Project</label><textarea placeholder="Location, site size, any specific requirements..."></textarea></div>
+      <button class="fsub" onclick="submitForm(this)">Send Enquiry — We'll Call You Back</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fg-grid">
+    <div class="fbrand">
+      <a href="#" class="nav-logo">
+        <div class="logo-hex"><svg viewBox="0 0 34 34" fill="none"><polygon points="17,2 30,9.5 30,24.5 17,32 4,24.5 4,9.5" fill="none" stroke="#C4956A" stroke-width="1.5"/><text x="17" y="22" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-size="13" fill="#D4B896" font-weight="600">V</text></svg></div>
+        <span class="logo-word">VANAHAUS</span>
+      </a>
+      <p>Elevated living, rooted in nature. Portable prefab cottages crafted by architects. Delivered in 45 days across India.</p>
+    </div>
+    <div class="fcol"><h4>Models</h4><a href="#models">The Apex</a><a href="#models">The Eco Summit</a><a href="#models">Custom / Bulk</a><a href="#interior">Interior Bundles</a></div>
+    <div class="fcol"><h4>Company</h4><a href="#features">Features</a><a href="#hiw">How It Works</a><a href="#comparison">Why Vanahaus</a><a href="#roi">ROI Analysis</a></div>
+    <div class="fcol"><h4>Contact</h4><a href="https://wa.me/917020801756" target="_blank">WhatsApp</a><a href="tel:+918412967839">+91 84129 67839</a><a href="mailto:regisarchitects@gmail.com">Email Us</a><a href="#contact">Get a Quote</a></div>
+  </div>
+  <div class="fbot">
+    <p>© 2025 Vanahaus by Regis Architects. Founder: Ar. Vrushabh Pradhan. GEM Portal Registered.</p>
+    <p>All prices ex-works Nagpur. Indicative only.</p>
+  </div>
+</footer>
+
+<!-- WHATSAPP -->
+<a href="https://wa.me/917020801756?text=Hi%20Vanahaus%2C%20I'm%20interested%20in%20your%20cottages" class="wa" target="_blank">
+  <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  Chat on WhatsApp
+</a>
+
+<script>
+// NAV scroll
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>60);
+});
+
+// Mobile menu
+function toggleNav(){
+  document.getElementById('mnav').classList.toggle('open');
+}
+
+// Only animate if motion is fine and JS works
+const mq = window.matchMedia('(prefers-reduced-motion: no-preference)');
+if(mq.matches && 'IntersectionObserver' in window){
+  // Add animate class to below-fold elements only
+  document.querySelectorAll('.fade-in').forEach(el=>{
+    const r = el.getBoundingClientRect();
+    if(r.top > window.innerHeight * 0.9) el.classList.add('animate');
+  });
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.remove('animate');
+        e.target.classList.add('show');
+      }
+    });
+  },{threshold:0.08,rootMargin:'0px 0px -30px 0px'});
+  document.querySelectorAll('.fade-in.animate').forEach(el=>obs.observe(el));
+}
+
+// Form
+function submitForm(btn){
+  btn.textContent = 'Sending...';
+  btn.style.background = 'var(--stone)';
+  setTimeout(()=>{
+    btn.textContent = "Sent! We'll call you within 24 hours.";
+    btn.style.background = 'var(--clay)';
+    setTimeout(()=>window.open('https://wa.me/917020801756?text=Hi%20Vanahaus%2C%20I%20just%20filled%20your%20enquiry%20form%20and%20would%20like%20a%20callback.','_blank'),1500);
+  },1200);
+}
+
+// ROI bar animation
+const barObs = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.bar-fill').forEach(b=>{
+        const w=b.style.width||b.className.includes('b3')||b.className.includes('b6')?'100%':null;
+        if(w){b.style.width='0';setTimeout(()=>b.style.width=w,100);}
+      });
+    }
+  });
+},{threshold:0.3});
+document.querySelectorAll('.roi-card').forEach(c=>barObs.observe(c));
+</script>
+</body>
+</html>
